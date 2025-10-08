@@ -1,0 +1,730 @@
+Data structures and algorithms with JAVA
+----------------------------------------
+1. Algorithm and Analysis of algorithms
+2. Time and Space complexity calculations
+3. Recursive Algorithm and Applications
+4. Backtracking algorithms
+5. Divide and Conquer algorithms
+6. Sorting algorithms
+7. Search algorithms
+8. Dynamic Programming algorithms
+9. Greedy algorithms
+10. Hashing algorithms
+11. Bit manipulations
+12. Array data structure (v)
+13. String data structure (v)
+14. Collection frame work (v)
+15. Linked List data structure
+16. Stack data structure
+17. Queue data structure
+18. Priority Queue data structure
+19. Tree data structure
+20. Graph data structure
+
+
+Recursion or Recursive Algorithms
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Example:
+--------
+class Test
+{
+	public static void main(String[] args)
+	{
+		System.out.println("welcome to DSA classes by Prakash Babu sir");
+	}
+}
+
+C:\prakash_classes>javac Test.java
+
+C:\prakash_classes>java Test
+welcome to DSA classes by Prakash Babu sir
+
+C:\prakash_classes>
+
+Example:
+--------
+class Test
+{
+	public static void method1()
+	{
+		System.out.println("method1 exe started...");
+		System.out.println("method1 exe ended.....");
+	}
+	public static void main(String[] args)
+	{
+		System.out.println("main method exe started...");
+		method1();
+		System.out.println("main method exe ended.....");		
+	}
+}
+
+C:\prakash_classes>javac Test.java
+
+C:\prakash_classes>java Test
+main method exe started...
+method1 exe started...
+method1 exe ended.....
+main method exe ended.....
+
+C:\prakash_classes>
+
+Example:
+--------
+class Test
+{
+	public static void method1()
+	{
+		System.out.println("method1 exe started...");
+		method2();
+		System.out.println("method1 exe ended.....");
+	}
+	public static void method2()
+	{
+		System.out.println("method2 exe started...");
+		System.out.println("method2 exe ended.....");
+	}
+	public static void main(String[] args)
+	{
+		System.out.println("main method exe started...");
+		method1();
+		System.out.println("main method exe ended.....");		
+	}
+}
+
+C:\prakash_classes>javac Test.java
+
+C:\prakash_classes>java Test
+main method exe started...
+method1 exe started...
+method2 exe started...
+method2 exe ended.....
+method1 exe ended.....
+main method exe ended.....
+
+C:\prakash_classes>
+
+Example:
+--------
+class Test
+{
+	public static void method1()
+	{
+		System.out.println("method1 exe started...");
+		method2();
+		System.out.println("method1 exe ended.....");
+	}
+	public static void method2()
+	{
+		System.out.println("method2 exe started...");
+		method3();
+		System.out.println("method2 exe ended.....");
+	}
+	public static void method3()
+	{
+		System.out.println("method3 exe started...");
+		System.out.println("method3 exe ended.....");
+	}
+	public static void main(String[] args)
+	{
+		System.out.println("main method exe started...");
+		method1();
+		System.out.println("main method exe ended.....");		
+	}
+}
+
+C:\prakash_classes>javac Test.java
+
+C:\prakash_classes>java Test
+main method exe started...
+method1 exe started...
+method2 exe started...
+method3 exe started...
+method3 exe ended.....
+method2 exe ended.....
+method1 exe ended.....
+main method exe ended.....
+
+C:\prakash_classes>
+
+
+
+Introduction to recursion
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+a function/method can call another function/method.
+
+a function/method can call same function/method.
+
+Example:
+--------
+class Test
+{
+	public static void method1()
+	{
+		System.out.println("Hello");
+		method1();
+	}
+	public static void main(String[] args)
+	{
+		method1();		
+	}
+}
+Hello
+Hello
+Hello
+Hello
+Hello
+Exception in thread "main" java.lang.StackOverflowError
+
+"a method which is called by itself is called as recursive method and this process is called as recursion".
+
+recursion always leads to infinate execution, i.e. never ending process. 
+
+if we want to stop this then we must write a special condition. that special condition is called as "BASE CONDITION".
+
+Example:
+--------
+class Test
+{
+	public static void method1(int n)
+	{
+		//base condition
+		if(n==0)
+			return;
+		System.out.println("Hello");
+		method1(n-1);
+	}
+	public static void main(String[] args)
+	{
+		method1(4);		
+	}
+}
+
+C:\prakash_classes>javac Test.java
+
+C:\prakash_classes>java Test
+Hello
+Hello
+Hello
+Hello
+
+C:\prakash_classes>
+
+Example:
+--------
+class Test
+{
+	public static void method1(int n)
+	{
+		//base condition
+		if(n<=0)
+			return;
+		System.out.println("Hello");
+		method1(n-1);
+	}
+	public static void main(String[] args)
+	{
+		method1(-4);		
+	}
+}
+
+C:\prakash_classes>javac Test.java
+
+C:\prakash_classes>java Test
+
+C:\prakash_classes>
+
+Note: By analysing all possible cases, then only we have to write proper base condition.
+
+
+There are different types of recursion existed...
+
+case1:
+------
+based on number of method calls we have two types of recursions.
+
+1. finite recursion -------> it should stop at certain point
+2. infinite recursion -----> it never stops, keep on executing until stack full
+
+Example:
+--------
+class Test
+{
+	public static void method1(int n)
+	{
+		System.out.println("Hello");
+		method1(n-1);
+	}
+	public static void main(String[] args)
+	{
+		method1(4);		
+	}
+}
+
+output:
+-------
+Hello
+Hello
+Hello
+.
+.
+.
+java.lang.StackOverflowException
+
+Example:
+--------
+class Test
+{
+	public static void method1(int n)
+	{
+		//base condition
+		if(n<=0)
+			return;
+		System.out.println("Hello");
+		method1(n-1);
+	}
+	public static void main(String[] args)
+	{
+		method1(4);		
+	}
+}
+
+C:\prakash_classes>javac Test.java
+
+C:\prakash_classes>java Test
+Hello
+Hello
+Hello
+Hello
+
+case2: based on number of methods, we have two types of recursion
+
+1. direct recursion
+2. indirect recursion
+
+Example:
+--------
+void m(){
+	-------
+	-------
+	m();
+}
+
+Example:
+--------
+void m1(){
+	-------
+	-------
+	m2();
+}
+void m2(){
+	-------
+	-------
+	m1();
+}
+
+case3: based on position of recursive call, we have two types of recursions..
+
+1. tail recursion
+2. non-tail recursion
+
+after recursive call if we are not taking any java instructions, then such type of recursion is called as tail recursion.
+
+Example:
+--------
+class Test
+{
+	public static void method1(int n)
+	{
+		//base condition
+		if(n<=0)
+			return;
+		System.out.println("Hello..."+n);
+		method1(n-1);
+	}
+	public static void main(String[] args)
+	{
+		method1(4);		
+	}
+}
+
+C:\prakash_classes>javac Test.java
+
+C:\prakash_classes>java Test
+Hello...4
+Hello...3
+Hello...2
+Hello...1
+
+after recursive call if we are taking any java instructions, then such type of recursion is called as non-tail recursion.
+
+Example:
+--------
+class Test
+{
+	public static void method1(int n)
+	{
+		//base condition
+		if(n<=0)
+			return;
+		method1(n-1);
+		System.out.println("Hello..."+n);
+	}
+	public static void main(String[] args)
+	{
+		method1(4);		
+	}
+}
+
+C:\prakash_classes>javac Test.java
+
+C:\prakash_classes>java Test
+Hello...1
+Hello...2
+Hello...3
+Hello...4
+
+
+advantages of recursion:
+~~~~~~~~~~~~~~~~~~~~~~~~
+1) simpler code / code optimization
+2) no need to write any loop
+3) avoids repetition of code
+4) we can solve complex problems in simple way
+5) mainly used in backtracking applications
+6) stack calls
+7) modular approach
+8) tree applications
+9) graph applications
+10) mathmetical applications
+etc
+
+disadvantages of recursion:
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1) more memory usage (stack)
+2) slower in execution
+3) risk of Infinite recursion
+4) limited to stack size
+etc
+
+applications of recursion:
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+1. mathemtical apps
+2. sorting algorithms
+3. searching algorithms
+4. tree traversals (pre,post,in)
+5. graph traversals (BFS, DFS)
+6. backtracking appls(N-queens,Sudoku,Rat in maze)
+7. Divide and Conquer
+8. operating systems
+9. method calls 
+etc
+
+Difference between loops and recursion?
+---------------------------------------
+main logic
+----------
+Both recursion and iteration are same
+
+termination
+-----------
+loop ----> condition
+rec -----> base condition
+
+memory usage
+------------
+loop -----> fixed memory
+rec ------> stack memory
+
+speed
+-----
+lopp -----> faster because, no function calls
+rec ------> very slow, function call overhead
+
+readability
+-----------
+loop ----> very complex to understand
+rec -----> very easy to understand
+
+risk
+----
+lops ----> no risk
+rec -----> risk (stack overflow exception)
+
+
+
+
+01. Fetch the characters one-by-one from the given string in backward/reverse dir?
+----------------------------------------------------------------------------------
+
+abc ----> c, b, a
+
+class Test
+{	
+	public static void method(String s,int index){
+		if(index<0)
+			return;
+		System.out.println(s.charAt(index));
+		method(s,index-1);
+	}
+	public static void main(String[] args)
+	{
+		String s = "Python";
+		method(s,s.length()-1);
+	}
+}
+
+C:\prakash_classes>javac Test.java
+
+C:\prakash_classes>java Test
+n
+o
+h
+t
+y
+P
+
+02. Fetch characters one-by-one from the given string in forward direction?
+---------------------------------------------------------------------------
+class Test
+{	
+	public static void method(String s,int index){
+		if(index<0)
+			return;
+		method(s,index-1);//non-tail recursion
+		System.out.println(s.charAt(index));
+	}
+	public static void main(String[] args)
+	{
+		String s = "Python";
+		method(s,s.length()-1);
+	}
+}
+
+C:\prakash_classes>javac Test.java
+
+C:\prakash_classes>java Test
+P
+y
+t
+h
+o
+n
+
+
+03. sum of N natural numbers
+----------------------------
+class Test
+{	
+	public static int sumOfNnatural(int n)
+	{
+		if(n==0)
+			return 0;
+		return n + sumOfNnatural(n-1);
+	}
+	public static void main(String[] args)
+	{
+		System.out.println(sumOfNnatural(5));//0+1+2+3+4+5=15
+	}
+}
+
+C:\prakash_classes>javac Test.java
+
+C:\prakash_classes>java Test
+15
+
+04. Product of N natural numbers / Factorial of the given number
+----------------------------------------------------------------
+class Test
+{	
+	public static int fact(int n)
+	{
+		if(n==0)
+			return 1;
+		return n * fact(n-1);
+	}
+	public static void main(String[] args)
+	{
+		for(int i=0;i<=6;i++)
+			System.out.println(i+"\t"+fact(i));		
+	}
+}
+
+C:\prakash_classes>javac Test.java
+
+C:\prakash_classes>java Test
+0       1
+1       1
+2       2
+3       6
+4       24
+5       120
+6       720
+
+05. Find Nth Fibanoci Number
+----------------------------
+
+0 1 1 2 3 5 8 13 . . . . .
+
+0 1 1 2 3 5 8 13 . . . . . fin(n-1)+fib(n-2)
+
+n=5 ---> f(5) = f(4) + f(3) = 3 + 2 = 5
+
+fib(n) = fib(n-1) + fib(n-2)
+
+class Test
+{	
+	public static int fib(int n)
+	{
+		if(n==0 || n==1)
+			return n;
+		return fib(n-1) + fib(n-2);
+	}
+	public static void main(String[] args)
+	{
+		System.out.println(fib(6)); //8		
+	}
+}
+
+06. Find Nth Tribanoci Number
+-----------------------------
+
+0 1 2 3 6 11 20 . . . . .
+
+T(N) = T(N-1) + T(N-2) + T(N-3)
+
+class Test
+{	
+	public static int trib(int n)
+	{
+		if(n==0 || n==1 || n==2)
+			return n;
+		return trib(n-1) + trib(n-2) + trib(n-3);
+	}
+	public static void main(String[] args)
+	{
+		for(int i=0;i<=10;i++){
+			System.out.print(trib(i)+" ");
+		}
+	}
+}
+
+C:\prakash_classes>javac Test.java
+
+C:\prakash_classes>java Test
+0 1 2 3 6 11 20 37 68 125 230
+
+
+
+String Palindrome or Not?
+-------------------------
+
+sir -------> false
+madam -----> true
+
+package june2025;
+public class Test 
+{	
+	public static boolean isPali(String s,int start,int end)
+	{
+		if(start>=end)
+			return true;
+		if(s.charAt(start)!=s.charAt(end))
+			return false;
+		return isPali(s,start+1,end-1);
+	}
+	public static void main(String[] args) 
+	{
+		System.out.println(isPali("java",0,"java".length()-1));//false
+		System.out.println(isPali("liril",0,"liril".length()-1));//true
+	}
+}
+
+
+
+sub-strings
+-----------
+
+abc -------> a, b, c, ab, ac, bc, abc, ''
+
+2^3 -------> 8
+2^4 -------> 16
+2^5 -------> 32
+2^6 -------> 64
+
+"abcdef" ----> 64 sub-strings
+
+package june2025;
+public class Test 
+{	
+	public static void substr(String s,String output,int index)
+	{
+		if(index==s.length()) {
+			System.out.println(output.length()==0?"null":output);
+			return;
+		}
+		substr(s,output+s.charAt(index),index+1);
+		substr(s,output,index+1);
+	}
+	public static void main(String[] args) 
+	{
+		substr("abc","",0);
+	}
+}
+
+abc
+ab
+ac
+a
+bc
+b
+c
+null
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
